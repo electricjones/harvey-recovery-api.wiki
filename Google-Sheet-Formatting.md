@@ -1,1 +1,1 @@
-Google sheet formatting
+Google sheet formatting for the future.
