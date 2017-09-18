@@ -21,8 +21,8 @@ The basic idea is:
 3. (TEMPORARILY) The dashboard updates the answers from the google sheet (see below) (see https://github.com/chrismichaels84/harvey-recovery-api/issues/6)
 4. The `DashboardController::show()` method attempts to find the user and their most recent survey (returns 404 if none found)
 5. The `DashboardService::buildContent()` method uses the `ContentMapLoader` and the `Answers\Builder` to get the personalized answers for those responses.
-6. The `ContentMapLoader` loads and decodes the `content.{local}.json` file with the answers to the survey questions and the correct content. (see https://github.com/chrismichaels84/harvey-recovery-api/wiki/Personalizing-Answers:-Content-Map)
-7. The `Answers\Builder` loops through the given responses, finding and adding the correct content for each given response. See (https://github.com/chrismichaels84/harvey-recovery-api/wiki/Personalizing-Answers:-Building-Content-from-Responses)
+6. The `ContentMapLoader` loads and decodes the `content.{local}.json` file with the answers to the survey questions and the correct content. (#Updating-Answers-and-the-Content-Map)
+7. The `Answers\Builder` loops through the given responses, finding and adding the correct content for each given response. See (#Building-Content-from-Responses)
 8. The DashboardService::buildContent()` method builds the `$data` for the `dashboard.blade.php` view
 9. That view is returned and parsed by Laravel Blade.
 
@@ -70,3 +70,11 @@ The content map follows the following schema:
   }
 }
 ```
+
+## Building Content from Responses
+The `Answers\Builder` is handed the responses (as an array) and a content map (as an array), and
+1. Loops through all the responses
+2. Explodes any multiple selection responses on `.,`
+3. Loops through each individual response to see if it's question and answer match any question/answer pair in the content map
+4. If it does, it adds each bit of content under the correct section.
+5 Lastly, it loops through the `_all` property on the content map and adds those bits to the proper sections
