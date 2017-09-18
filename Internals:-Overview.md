@@ -23,7 +23,7 @@ The basic idea is:
 5. The `DashboardService::buildContent()` method uses the `ContentMapLoader` and the `Answers\Builder` to get the personalized answers for those responses.
 6. The `ContentMapLoader` loads and decodes the `content.{local}.json` file with the answers to the survey questions and the correct content. (See [Updating Answers and the Content Map](https://github.com/chrismichaels84/harvey-recovery-api/wiki/Internals:-Overview#updating-answers-and-the-content-map))
 7. The `Answers\Builder` loops through the given responses, finding and adding the correct content for each given response. See (See [Building Content from Responses](https://github.com/chrismichaels84/harvey-recovery-api/wiki/Internals:-Overview#building-content-from-responses))
-8. The DashboardService::buildContent()` method builds the `$data` for the `dashboard.blade.php` view
+8. The `DashboardService::buildContent()` method builds the `$data` for the `dashboard.blade.php` view
 9. That view is returned and parsed by Laravel Blade.
 
 ## Updating Answers and the Content Map
