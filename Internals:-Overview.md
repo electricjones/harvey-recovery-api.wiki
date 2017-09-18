@@ -78,3 +78,9 @@ The `Answers\Builder` is handed the responses (as an array) and a content map (a
 3. Loops through each individual response to see if it's question and answer match any question/answer pair in the content map
 4. If it does, it adds each bit of content under the correct section.
 5 Lastly, it loops through the `_all` property on the content map and adds those bits to the proper sections
+
+## Notes about the Content Map and Personalized Responses
+1. In Qualtrics, the questions must match *exactly* with what is in the Webservice portion of "Survey Flow"
+2. In the Google Sheet, everything must be *identical* including spaces, capitalization, and punctuation
+3. In the google sheet, you may use `>0` or any other number to trigger that content if the answer is greater than the number specified
+4. Multiple selection answers come from qualtrics as a comma-separated list. This means that (in order to keep regular commas in answers), all multiple selection answers *must* end in a `.`. For consistency, it's best just to end everything with a period.
